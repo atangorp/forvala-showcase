@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { BookOpen, Newspaper, Workflow, FileCheck2, ArrowUpRight } from "lucide-react";
-import { TextReveal } from "./TextReveal";
 import { EASE_OUT_EXPO } from "@/lib/animations";
 
 const researches = [
@@ -40,7 +39,7 @@ const researches = [
     title:
       "Peningkatan Promosi Desa Wisata Soco Melalui Digitalisasi Objek Wisata dan Edukasi Komunitas",
     description:
-      "Membangun situs profil pariwisata wisatasocomagetan.com yang responsif dan terindeks Google Search, memproduksi video profil desa untuk YouTube bersama tim, serta melatih pengelola desa dalam publikasi media digital.",
+      "Membangun situs profil pariwisata desa wisata yang responsif dan terindeks Google Search, memproduksi video profil desa untuk YouTube bersama tim, serta melatih pengelola desa dalam publikasi media digital.",
     meta: "DOI: 10.53624/kontribusi.v6i1.747",
     journal: "Jurnal Kontribusi · Okt 2025",
     link: "https://doi.org/10.53624/kontribusi.v6i1.747",
@@ -57,7 +56,7 @@ export function Research() {
       id="research"
       ref={ref}
       data-theme="dark"
-      className="py-32 lg:py-40 px-6 md:px-12 lg:px-24 bg-[#0a0a0a] text-white overflow-hidden relative"
+      className="py-20 sm:py-24 lg:py-36 px-6 md:px-12 lg:px-24 bg-[#0a0a0a] text-white overflow-hidden relative"
     >
       {/* Grid background */}
       <div className="absolute inset-0 grid-bg-dark opacity-50 pointer-events-none" />

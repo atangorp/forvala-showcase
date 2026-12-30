@@ -30,12 +30,10 @@ export function Header() {
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
   const [engageModalOpen, setEngageModalOpen] = useState(false);
   const [arcadeModalOpen, setArcadeModalOpen] = useState(false);
 
   const isDarkPage = pathname === "/arcade";
-  const isArcadeCurrent = pathname === "/arcade" || arcadeModalOpen;
 
   useMotionValueEvent(scrollY, "change", (latest: number) => {
     const previous = scrollY.getPrevious() ?? 0;
@@ -67,38 +65,6 @@ export function Header() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen]);
-
-  // Track on-page scroll sections if on homepage ("/")
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const sections = ["hero", "ethos", "experience", "research", "projects"];
-          let current = "hero";
-
-          for (const section of sections) {
-            const element = document.getElementById(section);
-            if (element) {
-              const rect = element.getBoundingClientRect();
-              if (rect.top <= 180 && rect.bottom >= 180) {
-                current = section;
-              }
-            }
-          }
-          setActiveSection((prev) => (prev !== current ? current : prev));
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [pathname]);
 
   const toggleMobile = useCallback(() => {
     setMobileOpen((prev) => !prev);
@@ -223,8 +189,9 @@ export function Header() {
           {/* Mobile menu button */}
           <button
             onClick={toggleMobile}
-            className="md:hidden flex flex-col gap-[5px] p-3 relative z-[60]"
+            className="md:hidden flex flex-col gap-[5px] p-3 relative z-[60] min-w-[44px] min-h-[44px] items-center justify-center"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
           >
             <motion.span
               animate={mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
@@ -249,67 +216,78 @@ export function Header() {
             />
           </button>
         </div>
-      </motion.header>
 
-      {/* Mobile Menu Expanded Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div className="md:hidden fixed top-[76px] right-4 z-40 flex flex-col items-end gap-2 pointer-events-none">
-            {mainNavItems.map((item, i) => {
-              const isCurrent =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-
-              return (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, x: 20, scale: 0.95 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 20, scale: 0.95 }}
-                  transition={{ duration: 0.4, delay: i * 0.04, ease: EASE_OUT_EXPO }}
-                  className="pointer-events-auto"
-                >
-                  <Link
-                    href={item.href}
-                    onClick={closeMobile}
-                    className={`flex items-center justify-end px-5 py-2.5 bg-white/95 backdrop-blur-xl border border-black/[0.08] shadow-[0_8px_20px_rgba(0,0,0,0.06)] text-[10px] font-mono font-medium tracking-[0.25em] uppercase transition-colors ${
-                      isCurrent ? "text-black font-bold" : "text-neutral-500 hover:text-black"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isCurrent && (
-                      <span className="w-1.5 h-1.5 bg-black ml-3" />
-                    )}
-                  </Link>
-                </motion.div>
-              );
-            })}
-
-            {/* Mobile Arcade hidden temporarily per request */}
-
-            {/* Mobile Engage Button */}
-            <motion.button
-              onClick={() => {
-                closeMobile();
-                navigator.clipboard.writeText("fathanorvala1@gmail.com");
-                setEngageModalOpen(true);
-              }}
-              initial={{ opacity: 0, x: 20, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 20, scale: 0.95 }}
-              transition={{
-                duration: 0.4,
-                delay: (mainNavItems.length + 1) * 0.04,
-                ease: EASE_OUT_EXPO,
-              }}
-              className="pointer-events-auto mt-1 flex items-center justify-end px-6 py-3 bg-black text-white text-[10px] font-mono font-medium tracking-[0.25em] uppercase shadow-lg shadow-black/10"
+        {/* Mobile Menu Expanded Panel — single clean editorial dropdown synced with exact header bottom */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.nav
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+              aria-label="Mobile navigation"
+              className={`md:hidden absolute top-full left-0 right-0 border-t border-b shadow-[0_18px_40px_rgba(0,0,0,0.08)] ${
+                isDarkPage
+                  ? "bg-neutral-950/98 border-white/10 text-white"
+                  : "bg-white/98 border-black/[0.08] text-black"
+              }`}
             >
-              <span>ENGAGE</span>
-            </motion.button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <div className="max-w-7xl mx-auto px-6 py-2 flex flex-col">
+                {mainNavItems.map((item) => {
+                  const isCurrent =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={closeMobile}
+                      className={`flex items-center justify-between py-3.5 min-h-[48px] border-b text-[11px] font-mono tracking-[0.24em] uppercase transition-colors ${
+                        isDarkPage
+                          ? "border-white/[0.08]"
+                          : "border-black/[0.06]"
+                      } ${
+                        isCurrent
+                          ? isDarkPage
+                            ? "text-white font-bold"
+                            : "text-black font-bold"
+                          : isDarkPage
+                          ? "text-neutral-400"
+                          : "text-neutral-500"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isCurrent ? (
+                        <span className="w-1.5 h-1.5 bg-accent" />
+                      ) : (
+                        <span className="text-[10px] opacity-30">→</span>
+                      )}
+                    </Link>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    closeMobile();
+                    navigator.clipboard.writeText("fathanorvala1@gmail.com");
+                    setEngageModalOpen(true);
+                  }}
+                  className={`mt-4 mb-3 w-full min-h-[46px] flex items-center justify-center text-[11px] font-mono font-semibold tracking-[0.25em] uppercase transition-colors ${
+                    isDarkPage
+                      ? "bg-white text-black"
+                      : "bg-black text-white"
+                  }`}
+                >
+                  ENGAGE
+                </button>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </motion.header>
 
       {/* Global Modals */}
       <EngageModal

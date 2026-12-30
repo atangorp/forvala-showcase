@@ -30,8 +30,45 @@ export const ADMIN_EMAIL = (
   .trim();
 
 export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl, supabaseAnonKey!)
+  ? createClient(supabaseUrl, supabaseAnonKey!, {
+      auth: {
+        flowType: "pkce",
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: true,
+      },
+    })
   : null;
+
+const AUTH_HASH_PATTERN = /(access_token|refresh_token|provider_token|provider_refresh_token|expires_at|token_type)=/i;
+
+/**
+ * Scrub OAuth callback tokens/codes from the browser URL bar after Supabase
+ * has processed the session, preserving unrelated params such as `?comment=...`.
+ */
+export function stripAuthUrlArtifacts(): void {
+  if (typeof window === "undefined") return;
+
+  const url = new URL(window.location.href);
+  let changed = false;
+
+  if (url.hash && AUTH_HASH_PATTERN.test(url.hash)) {
+    url.hash = "";
+    changed = true;
+  }
+
+  for (const param of ["code", "error", "error_code", "error_description"]) {
+    if (url.searchParams.has(param)) {
+      url.searchParams.delete(param);
+      changed = true;
+    }
+  }
+
+  if (changed) {
+    const clean = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState(null, "", clean);
+  }
+}
 
 // Fabricated "testimonials" were removed from this file on purpose.
 // The guestbook now renders an honest empty state instead (see ChatWidget),

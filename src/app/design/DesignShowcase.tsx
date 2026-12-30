@@ -186,7 +186,6 @@ export default function DesignShowcase() {
 
   useEffect(() => {
     if (!selected) return;
-    setModalDark(Boolean(selected.defaultDark));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
     };
@@ -344,7 +343,10 @@ export default function DesignShowcase() {
               >
                 <button
                   type="button"
-                  onClick={() => setSelected(item)}
+                  onClick={() => {
+                    setModalDark(Boolean(item.defaultDark));
+                    setSelected(item);
+                  }}
                   className={`relative w-full h-64 overflow-hidden flex items-center justify-center p-10 cursor-zoom-in ${
                     item.defaultDark ? "bg-[#0a0a0a]" : "bg-[#f5f5f6]"
                   }`}
@@ -414,7 +416,10 @@ export default function DesignShowcase() {
                     ) : (
                       <button
                         type="button"
-                        onClick={() => setSelected(item)}
+                        onClick={() => {
+                    setModalDark(Boolean(item.defaultDark));
+                    setSelected(item);
+                  }}
                         className="text-[10px] font-mono tracking-[0.16em] uppercase text-black hover:text-accent transition-colors shrink-0"
                       >
                         Detail

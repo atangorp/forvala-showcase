@@ -12,7 +12,6 @@ import {
   Sparkles,
   Heart,
   Reply,
-  Smile,
   Share2,
   Copy,
   Check,
@@ -26,10 +25,25 @@ import {
   isSupabaseConfigured,
   GuestbookMessage,
   ADMIN_EMAIL,
+  stripAuthUrlArtifacts,
 } from "@/lib/supabase";
 import { User } from "@supabase/supabase-js";
 import { EASE_OUT_EXPO, EASE_OUT_BACK } from "@/lib/animations";
 import { MagneticButton } from "./MagneticButton";
+import { SITE_URL } from "@/data/contact";
+
+function getCanonicalOrigin(): string {
+  if (typeof window === "undefined") return SITE_URL;
+  const host = window.location.hostname.toLowerCase();
+  if (
+    host === "forvala.me" ||
+    host === "www.forvala.me" ||
+    host === "forvala.vercel.app"
+  ) {
+    return SITE_URL;
+  }
+  return window.location.origin;
+}
 
 // Curated AI Chat Speech Messages (monochrome, no emojis or playful icons)
 export const SPEECH_MESSAGES = [
@@ -442,8 +456,7 @@ export function ChatWidget() {
   const [deletingMsgId, setDeletingMsgId] = useState<string | null>(null);
 
   const handleShareMessage = (msg: GuestbookMessage, parsed: ParsedMessageContent) => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "https://forvala.me";
-    const shareUrl = `${origin}/?comment=${encodeURIComponent(msg.id)}`;
+    const shareUrl = `${getCanonicalOrigin()}/?comment=${encodeURIComponent(msg.id)}`;
     setActiveShareMsg({
       id: msg.id,
       userName: msg.user_name || "User",
@@ -560,9 +573,14 @@ export function ChatWidget() {
       }
 
       try {
+        // Resolve session first so PKCE `?code=` or legacy `#access_token=` is
+        // processed before stripping callback parameters from the URL bar.
         const {
-          data: { user },
-        } = await supabase.auth.getUser();
+          data: { session },
+        } = await supabase.auth.getSession();
+        stripAuthUrlArtifacts();
+
+        const user = session?.user ?? (await supabase.auth.getUser()).data.user;
         setCurrentUser(user);
 
         // Only request columns that are safe to expose. `user_email` is
@@ -599,8 +617,11 @@ export function ChatWidget() {
       }
 
       const { data: authListener } = supabase.auth.onAuthStateChange(
-        (_event, session) => {
+        (event, session) => {
           setCurrentUser(session?.user ?? null);
+          if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
+            stripAuthUrlArtifacts();
+          }
         }
       );
 
@@ -635,7 +656,7 @@ export function ChatWidget() {
     }
 
     init();
-  }, []);
+  }, [scrollToBottom]);
 
   // Multi-stage auto-scroll when chat is opened
   useEffect(() => {
@@ -725,8 +746,8 @@ export function ChatWidget() {
     try {
       const redirectUrl =
         typeof window !== "undefined"
-          ? `${window.location.origin}${window.location.pathname}`
-          : undefined;
+          ? `${getCanonicalOrigin()}${window.location.pathname}`
+          : `${SITE_URL}/`;
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
@@ -1205,7 +1226,7 @@ export function ChatWidget() {
             exit={{ opacity: 0, y: 25, scale: 0.95 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
             data-lenis-prevent
-            className="fixed bottom-20 right-4 sm:right-6 z-[85] w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-white/95 backdrop-blur-2xl rounded-3xl border border-black/10 shadow-[0_25px_60px_rgba(0,0,0,0.2)] overflow-hidden"
+            className="chat-popup-window fixed bottom-20 right-4 sm:right-6 max-sm:inset-x-2 max-sm:bottom-2 max-sm:right-2 max-sm:w-auto max-sm:h-[82dvh] max-sm:max-h-[calc(100dvh-1rem)] max-sm:rounded-2xl z-[85] w-[calc(100vw-2rem)] sm:w-[410px] h-[580px] max-h-[calc(100dvh-6.5rem)] flex flex-col bg-white/95 backdrop-blur-xl rounded-3xl border border-black/10 shadow-[0_25px_60px_rgba(0,0,0,0.2)] overflow-hidden"
           >
             {/* Window Header */}
             <div className="p-3.5 px-4 bg-neutral-900 text-white flex items-center justify-between shrink-0 border-b border-white/10">

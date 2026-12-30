@@ -228,7 +228,7 @@ export default function PresentationDeck() {
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
         className={`pt-16 pb-20 px-3 sm:px-6 md:px-8 flex flex-col items-center justify-center ${
-          viewMode === "presentation" ? "min-h-[calc(100vh-4rem)]" : "gap-8 sm:gap-12"
+          viewMode === "presentation" ? "min-h-[calc(100dvh-4rem)]" : "gap-8 sm:gap-12"
         }`}
       >
         {/* SLIDE 1: COVER */}
@@ -905,7 +905,7 @@ export default function PresentationDeck() {
                   Komunitas
                 </h4>
                 <p className="text-[11px] sm:text-xs text-white/50 font-light leading-relaxed">
-                  Supported community digitalization in Desa Wisata Soco by developing the tourism information website (wisatasocomagetan.com) and conducting community training.
+                  Supported community digitalization in Desa Wisata Soco by developing the tourism information website and conducting community training.
                 </p>
               </div>
 

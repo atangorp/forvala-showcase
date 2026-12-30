@@ -58,7 +58,6 @@ export function ForvalaCompanion() {
   const [enabled, setEnabled] = useState(false);
   // Starts AWAKE on the resting pad for a few seconds so visitors notice both VALA & its home base
   const [isSleeping, setIsSleeping] = useState(false);
-  const [isRestingIntro, setIsRestingIntro] = useState(true);
   const [isFocused, setIsFocused] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
 
@@ -97,12 +96,13 @@ export function ForvalaCompanion() {
       targetRef.current = { ...padRestRef.current };
       if (isFocusedRef.current) {
         isFocusedRef.current = false;
-        setIsFocused(false);
+        const t = setTimeout(() => setIsFocused(false), 0);
+        return () => clearTimeout(t);
       }
     }
   }, [isSleeping]);
 
-  // Desktop-only activation + 4.8s awake rest on the pad before gently following the cursor
+  // Desktop-only activation + 3s awake rest on the pad before gently following the cursor
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -112,14 +112,16 @@ export function ForvalaCompanion() {
     mouseRef.current = { x: initX + 160, y: initY - 140 };
     targetRef.current = { x: initX, y: initY };
     posRef.current = { x: initX, y: initY };
-    setEnabled(true);
+    const enableTimer = setTimeout(() => setEnabled(true), 0);
 
     const departTimer = setTimeout(() => {
       isRestingIntroRef.current = false;
-      setIsRestingIntro(false);
     }, 3000);
 
-    return () => clearTimeout(departTimer);
+    return () => {
+      clearTimeout(enableTimer);
+      clearTimeout(departTimer);
+    };
   }, []);
 
   // Natural random blinking while awake
@@ -330,7 +332,6 @@ export function ForvalaCompanion() {
   const handleTogglePad = () => {
     userToggledRef.current = true;
     isRestingIntroRef.current = false;
-    setIsRestingIntro(false);
     setIsSleeping((prev) => !prev);
   };
 

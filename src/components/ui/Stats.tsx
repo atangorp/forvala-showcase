@@ -12,7 +12,7 @@ const stats = [
 
 export function Stats() {
   return (
-    <section data-theme="dark" className="py-28 lg:py-36 px-6 md:px-12 lg:px-24 bg-black text-white relative overflow-hidden">
+    <section data-theme="dark" className="py-20 sm:py-24 lg:py-36 px-6 md:px-12 lg:px-24 bg-black text-white relative overflow-hidden">
       {/* Subtle grid background */}
       <div className="absolute inset-0 grid-bg-dark opacity-60 pointer-events-none" />
 

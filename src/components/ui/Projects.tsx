@@ -17,7 +17,6 @@ import {
   Waves,
   ShoppingBag,
 } from "lucide-react";
-import { TextReveal } from "./TextReveal";
 import { MagneticButton } from "./MagneticButton";
 import { EASE_OUT_EXPO } from "@/lib/animations";
 
@@ -284,7 +283,7 @@ export function Projects() {
 
     container.scrollLeft = getCenteredScrollLeft(TOTAL + 1);
     targetDomIdxRef.current = TOTAL + 1;
-    updatePerspective();
+    const initRaf = requestAnimationFrame(() => updatePerspective());
 
     let rafId = 0;
     let wrapTimer: ReturnType<typeof setTimeout> | null = null;
@@ -359,6 +358,7 @@ export function Projects() {
     return () => {
       clearInterval(interval);
       observer.disconnect();
+      cancelAnimationFrame(initRaf);
       if (rafId) cancelAnimationFrame(rafId);
       if (animRef.current) cancelAnimationFrame(animRef.current);
       if (wrapTimer) clearTimeout(wrapTimer);
@@ -410,7 +410,7 @@ export function Projects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="py-32 lg:py-40 bg-[#fafafa] border-y border-gray-100 overflow-hidden relative"
+      className="py-20 sm:py-24 lg:py-36 bg-[#fafafa] border-y border-gray-100 overflow-hidden relative"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
         {/* Section Header + Controls */}
@@ -486,7 +486,7 @@ export function Projects() {
               }}
               onClickCapture={(e) => handleCardClickCapture(e, domIdx)}
               style={{ willChange: "transform, opacity" }}
-              className="shrink-0 w-[82vw] sm:w-[360px] md:w-[390px]"
+              className="shrink-0 w-[86vw] sm:w-[360px] md:w-[390px]"
             >
               <MagneticButton
                 strength={0.07}

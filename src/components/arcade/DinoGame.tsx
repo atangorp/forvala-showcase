@@ -65,9 +65,10 @@ export function DinoGame() {
 
   useEffect(() => {
     const saved = localStorage.getItem("forvala_dino_runner_high");
-    if (saved) {
-      setHighScore(parseInt(saved, 10) || 0);
-    }
+    if (!saved) return;
+    const val = parseInt(saved, 10) || 0;
+    const t = setTimeout(() => setHighScore(val), 0);
+    return () => clearTimeout(t);
   }, []);
 
   const startGame = () => {

@@ -36,7 +36,6 @@ export function InteractivePhoto({ currentUser }: InteractivePhotoProps) {
   useEffect(() => {
     if (!currentUser) return;
 
-    setIsThinking(true);
     const enterTimer = setTimeout(() => {
       setIsThinking(true);
       thinkingTimeoutRef.current = setTimeout(() => {

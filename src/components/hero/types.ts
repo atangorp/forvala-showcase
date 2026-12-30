@@ -2,9 +2,9 @@ import { User } from "@supabase/supabase-js";
 
 export const SPEECH_MESSAGES = [
   (name: string) => `Hey ${name}! Glad you're here`,
-  (name: string) => `Curious about my web and automation projects? Take a look around`,
-  (name: string) => `Feel free to comment in the live chat`,
-  (name: string) => `Seen the projects below? Let me know your thoughts`,
+  () => `Curious about my web and automation projects? Take a look around`,
+  () => `Feel free to comment in the live chat`,
+  () => `Seen the projects below? Let me know your thoughts`,
 ];
 
 export const BUBBLE_POSITIONS = [

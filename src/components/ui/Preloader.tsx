@@ -7,15 +7,31 @@ export function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    const isRepeat = (() => {
+      try {
+        if (sessionStorage.getItem("forvala_preloader_seen") === "1") return true;
+        sessionStorage.setItem("forvala_preloader_seen", "1");
+        return false;
+      } catch {
+        return false;
+      }
+    })();
+
+    const isMobile = window.innerWidth < 768;
+    const delay = isRepeat ? 0 : isMobile ? 650 : 1200;
+
+    if (delay === 0) {
+      const quickTimer = setTimeout(() => setIsLoading(false), 0);
+      return () => clearTimeout(quickTimer);
+    }
+
     // Lock scroll during introductory splash presentation
     document.documentElement.style.overflow = "hidden";
 
-    // Pacing: allows the logo entrance (0.45s) and liquid sheen sweep (0.85s) to complete
-    // with a brief, stately pause before the curved curtain lifts upward (~1550ms total)
     const timer = setTimeout(() => {
       setIsLoading(false);
       document.documentElement.style.overflow = "";
-    }, 1550);
+    }, delay);
 
     return () => {
       clearTimeout(timer);

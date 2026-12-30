@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
 
   const footer =
     `"</i>\n\n` +
-    `🌐 <b>Platform:</b> <a href="https://forvala.me">forvala.me</a>\n` +
+    `🌐 <b>Platform:</b> <a href="https://www.forvala.me">forvala.me</a>\n` +
     `⏰ <b>Waktu:</b> ${timestamp} WIB`;
 
   // Reserve room for header/footer so Telegram's 4096-character limit can never

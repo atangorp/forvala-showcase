@@ -32,7 +32,6 @@ export function MobileIDCard({
   useEffect(() => {
     if (!currentUser || type !== "person") return;
 
-    setIsThinking(true);
     const enterTimer = setTimeout(() => {
       setIsThinking(true);
       thinkingTimeoutRef.current = setTimeout(() => {

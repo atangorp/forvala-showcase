@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { supabase, isSupabaseConfigured } from "@/lib/supabase";
+import { supabase, isSupabaseConfigured, stripAuthUrlArtifacts } from "@/lib/supabase";
 import { User } from "@supabase/supabase-js";
 import { HeroDesktop } from "./HeroDesktop";
 import { HeroMobile } from "./HeroMobile";
@@ -16,12 +16,16 @@ export function Hero() {
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
 
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      setCurrentUser(user);
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      stripAuthUrlArtifacts();
+      setCurrentUser(session?.user ?? null);
     });
 
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       setCurrentUser(session?.user ?? null);
+      if (event === "SIGNED_IN" || event === "INITIAL_SESSION") {
+        stripAuthUrlArtifacts();
+      }
     });
 
     return () => {
@@ -51,7 +55,7 @@ export function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="min-h-[100svh] flex flex-col justify-center px-6 sm:px-8 md:px-12 lg:px-16 xl:px-24 bg-white selection:bg-black selection:text-white pt-24 md:pt-20 pb-20 md:pb-28 overflow-x-clip relative"
+      className="min-h-[100svh] flex flex-col justify-center px-6 sm:px-8 md:px-12 lg:px-16 xl:px-24 bg-white selection:bg-black selection:text-white pt-16 pb-16 md:pt-20 md:pb-28 overflow-x-clip relative"
     >
       <motion.div style={{ y: textY }} className="w-full">
         {/* Conditional rendering: zero memory thrashing between desktop & mobile */}

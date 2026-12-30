@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Target, Shield, Layers } from "lucide-react";
-import { TextReveal } from "./TextReveal";
 import { EASE_OUT_EXPO } from "@/lib/animations";
 
 const pillars = [
@@ -43,7 +42,7 @@ export function Ethos() {
     <section
       id="ethos"
       ref={ref}
-      className="py-32 lg:py-40 px-6 md:px-12 lg:px-24 bg-[#fafafa] border-y border-gray-100 overflow-hidden relative"
+      className="py-20 sm:py-24 lg:py-36 px-6 md:px-12 lg:px-24 bg-[#fafafa] border-y border-gray-100 overflow-hidden relative"
     >
       {/* Animated section divider line */}
       <motion.div

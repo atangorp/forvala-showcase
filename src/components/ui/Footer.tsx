@@ -3,7 +3,6 @@
 import { Mail, ArrowUpRight } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { motion } from "framer-motion";
-import { TextReveal } from "./TextReveal";
 import { EASE_OUT_EXPO, EASE_CINEMATIC } from "@/lib/animations";
 import { EMAIL_ADDRESS, SOCIAL_LINKS } from "@/data/contact";
 
@@ -50,7 +49,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer data-theme="dark" className="bg-[#0a0a0a] text-white pt-32 lg:pt-40 pb-10 px-6 md:px-12 lg:px-24 rounded-t-[2.5rem] -mt-8 relative z-20 overflow-hidden">
+    <footer data-theme="dark" className="bg-[#0a0a0a] text-white pt-20 sm:pt-28 lg:pt-40 pb-10 px-6 md:px-12 lg:px-24 rounded-t-[2rem] sm:rounded-t-[2.5rem] -mt-8 relative z-20 overflow-hidden">
       {/* Grid background */}
       <div className="absolute inset-0 grid-bg-dark opacity-40 pointer-events-none" />
 

@@ -48,11 +48,9 @@ const publications = [
     location: "Magetan, Indonesia",
     doi: "10.53624/kontribusi.v6i1.747",
     doiHref: "https://doi.org/10.53624/kontribusi.v6i1.747",
-    secondaryLabel: "Kunjungi Website",
-    secondaryHref: "https://wisatasocomagetan.com",
     thumbnail: "/images/previews/paper-soco.png",
     description:
-      "Membangun situs profil pariwisata wisatasocomagetan.com yang responsif dan terindeks Google Search, memproduksi video profil desa untuk YouTube bersama tim, serta melatih pengelola desa dalam publikasi media digital.",
+      "Membangun situs profil pariwisata desa wisata yang responsif dan terindeks Google Search, memproduksi video profil desa untuk YouTube bersama tim, serta melatih pengelola desa dalam publikasi media digital.",
     tags: ["Web Development", "Video Profil", "Publikasi Digital"],
   },
 ];

@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { TextReveal } from "./TextReveal";
 import { EASE_OUT_EXPO } from "@/lib/animations";
 
 const experiences: {
@@ -48,7 +47,7 @@ export function Experience() {
     <section
       id="experience"
       ref={ref}
-      className="py-32 lg:py-40 px-6 md:px-12 lg:px-24 bg-white relative overflow-hidden"
+      className="py-20 sm:py-24 lg:py-36 px-6 md:px-12 lg:px-24 bg-white relative overflow-hidden"
     >
       {/* Subtle grid background */}
       <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
