@@ -1,0 +1,16 @@
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/data/contact";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/deck"],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL.replace(/^https?:\/\//, ""),
+  };
+}

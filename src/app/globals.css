@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════
+   FORVALA — Global Design System v3.0
+   Ultra-Premium · Apex Tier · World-Class
+   ═══════════════════════════════════════════════════════════ */
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  /* Single-line brand highlight token — change this hex anytime to re-theme accents */
+  --color-accent: #1d4ed8;
+}
+
+:root {
+  --accent: #1d4ed8;
+}
+
+/* Custom scrollbar — ultra-thin, invisible-on-idle */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--accent);
+  color: #fff;
+}
+
+/* Focus visibility — two-tone ring so it reads on both light and dark
+   surfaces (the previous pure-black ring was invisible on the black
+   Stats/Research/Footer/deck/arcade canvases). */
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+/* Dark-section variant: swap the tone. Apply `.on-dark` to a dark container
+   (or use [data-theme="dark"]) to invert focus rings inside it. */
+.on-dark :focus-visible,
+[data-theme="dark"] :focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.85);
+}
+
+/* Reduced motion — honor the OS-level setting (vestibular safety).
+   Lenis & Framer Motion respect this via useReducedMotion(); this block
+   neutralizes CSS-driven animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hr-animate {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .float-slow,
+  .float-medium,
+  .pulse-dot {
+    animation: none;
+  }
+}
+
+/* Universally smooth transitions for interactive elements */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent layout shift from scrollbar (Lenis handles smooth scrolling natively) */
+html {
+  overflow-y: scroll;
+}
+
+/* High-quality image rendering */
+img {
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Animated Horizontal Rule — Section Dividers
+   ═══════════════════════════════════════════════════════════ */
+@keyframes hrExpand {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.hr-animate {
+  transform-origin: left;
+  animation: hrExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Shimmer Effect — Premium Glass Hover
+   ═══════════════════════════════════════════════════════════ */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0.06) 45%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.06) 55%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.shimmer-hover:hover::after {
+  opacity: 1;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Floating Geometric Accent Keyframes
+   ═══════════════════════════════════════════════════════════ */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-20px) rotate(3deg); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-14px) rotate(-2deg); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(1.3); }
+}
+
+.float-slow   { animation: floatSlow 8s ease-in-out infinite; }
+.float-medium { animation: floatMedium 6s ease-in-out infinite; }
+.pulse-dot    { animation: pulseDot 4s ease-in-out infinite; }
+
+/* ═══════════════════════════════════════════════════════════
+   Grid Background Pattern
+   ═══════════════════════════════════════════════════════════ */
+.grid-bg {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+}
+
+.grid-bg-dark {
+  background-size: 60px 60px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
+}
+
+
+
+/* Force native cursor hiding on custom cursor enabled screens */
+@media (min-width: 768px) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor *:not(input):not(textarea):not([contenteditable]),
+  body.md\:cursor-none,
+  body.md\:cursor-none *:not(input):not(textarea):not([contenteditable]) {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [contenteditable],
+  body.md\:cursor-none input,
+  body.md\:cursor-none textarea,
+  body.md\:cursor-none [contenteditable] {
+    cursor: text !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Gradient Border Animation
+   ═══════════════════════════════════════════════════════════ */
+@keyframes borderGradient {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-border {
+  background: linear-gradient(270deg, #000, #555, #000);
+  background-size: 400% 400%;
+  animation: borderGradient 6s ease infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Print & Slide Export System (16:9 Landscape PDF)
+   ═══════════════════════════════════════════════════════════ */
+@media print {
+  @page {
+    size: 1920px 1080px;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #070707 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    overflow: visible !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  header,
+  #preloader,
+  .custom-cursor,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+  }
+
+  .print-slide {
+    width: 1920px !important;
+    height: 1080px !important;
+    min-height: 1080px !important;
+    max-height: 1080px !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    display: flex !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Performance Optimization — Defer Off-Screen Layout/Paint
+   ═══════════════════════════════════════════════════════════ */
+#experience,
+#research,
+#projects,
+#toolkit,
+#certifications {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Mobile Phone Landscape Mode (Strictly Height <= 520px)
+   Applies only to rotated mobile smartphones.
+   NEVER affects standard laptops, MacBooks, tablets, or desktop monitors!
+   ═══════════════════════════════════════════════════════════ */
+@media (orientation: landscape) and (max-height: 520px) {
+  header {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  header a img {
+    height: 1.75rem !important;
+  }
+  #hero {
+    padding-top: 3.5rem !important;
+    padding-bottom: 0.5rem !important;
+    min-height: 100svh !important;
+    justify-content: flex-start !important;
+  }
+  .hero-mobile-landscape-grid {
+    display: grid !important;
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: 1.25rem !important;
+  }
+  .hero-mobile-landscape-text {
+    grid-column: span 7 / span 7 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    margin-top: 0 !important;
+  }
+  .hero-mobile-landscape-eyebrow {
+    margin-bottom: 0.2rem !important;
+    justify-content: flex-start !important;
+  }
+  .hero-mobile-landscape-title-wrapper {
+    margin-bottom: 0.2rem !important;
+    text-align: left !important;
+  }
+  .hero-mobile-landscape-title {
+    font-size: clamp(1.85rem, 5vw, 2.75rem) !important;
+    line-height: 0.9 !important;
+  }
+  .hero-mobile-landscape-subtitle-wrap {
+    margin-bottom: 0.6rem !important;
+    text-align: left !important;
+    margin-left: 0 !important;
+  }
+  .hero-mobile-landscape-subtitle {
+    font-size: 0.95rem !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+  }
+  .hero-mobile-landscape-desc {
+    font-size: 0.72rem !important;
+    line-height: 1.3 !important;
+    text-align: left !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+  }
+  .hero-mobile-landscape-actions {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 0.5rem !important;
+  }
+  .hero-mobile-landscape-actions > * {
+    width: auto !important;
+  }
+  .hero-mobile-landscape-actions .group {
+    padding: 0.35rem 0.75rem !important;
+    font-size: 0.68rem !important;
+  }
+  .hero-mobile-landscape-photo {
+    display: flex !important;
+    grid-column: span 5 / span 5 !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+  }
+  .hero-mobile-landscape-photo > div,
+  .hero-mobile-landscape-photo [data-cursor-hover] {
+    max-width: 185px !important;
+  }
+  .hero-mobile-landscape-idcards,
+  .hero-scroll-indicator {
+    display: none !important;
+  }
+}
+
+
